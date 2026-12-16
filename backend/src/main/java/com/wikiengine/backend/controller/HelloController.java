@@ -1,4 +1,4 @@
-package com.wikiengine.backend.contoller;
+package com.wikiengine.backend.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class HelloController {
 
     @GetMapping("/hello")
-    public String hello(){
-        return "hello how are you Hello, Wikipedia Intelligence Engine!";
+    public Student hello(){
+        return new Student("Aditya", 20);
     }
 }
+record Student(String name, int age) {}
