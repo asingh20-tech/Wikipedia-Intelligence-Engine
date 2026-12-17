@@ -48,8 +48,8 @@ public class Graph implements java.io.Serializable{
 
     public int getEdgesCount(){
         int count =0;
-        for (Node edges : nodes.values()){
-            count += edges.edges.size();
+        for (Node node : nodes.values()){
+            count += node.edges.size();
         }
         return count;
     }
