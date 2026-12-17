@@ -42,6 +42,19 @@ public class Graph implements java.io.Serializable{
         }
     }
 
+    public int getArticleCount(){
+        return nodes.size();
+    }
+
+    public int getEdgesCount(){
+        int count =0;
+        for (Node edges : nodes.values()){
+            count += edges.edges.size();
+        }
+        return count;
+    }
+
+
 
 
     public int countDisjointSets() {
