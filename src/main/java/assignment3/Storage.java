@@ -129,29 +129,27 @@ public class Storage {
             e.printStackTrace();
         }
     }
+    public static Graph readGraph() {
+        try {
+            return readGraph(Path.of("data/assignment3/graph.ser"));
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 
-    public static Graph readGraph(Path path) {
-        Graph graph = null;
-
+    public static Graph readGraph(Path path)
+            throws IOException, ClassNotFoundException {
 
         try (FileInputStream fis = new FileInputStream(path.toFile());
              ObjectInputStream ois = new ObjectInputStream(fis)) {
 
-            graph = (Graph) ois.readObject();
+            Graph graph = (Graph) ois.readObject();
 
             System.out.println("Graph has been successfully deserialized.");
 
-        } catch (FileNotFoundException e) {
-            System.err.println("Error: The file " + path
-                    + " does not exist yet.");
-
-        } catch (IOException | ClassNotFoundException e) {
-            System.err.println("An error occurred during deserialization:");
-            e.printStackTrace();
+            return graph;
         }
-
-        return graph;
     }
-
 
 }
