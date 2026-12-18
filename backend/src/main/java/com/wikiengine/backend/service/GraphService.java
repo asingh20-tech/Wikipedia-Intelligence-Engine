@@ -15,14 +15,15 @@ public class GraphService {
     }
 
     private GraphStatsDTO stats;
-    Graph graph;
+    private Graph graph;
 
     @PostConstruct
-    public void Initialize(){
+    public void initialize(){
          graph = graphDataLoader.getGraph();
+         stats = new GraphStatsDTO(graph.getArticleCount(), graph.getEdgesCount(), graph.countDisjointSets());
     }
 
     public GraphStatsDTO getStats(){
-        return new GraphStatsDTO(graph.getArticleCount() , graph.getEdgesCount(), graph.countDisjointSets());
+        return stats;
     }
 }
