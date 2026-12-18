@@ -29,9 +29,6 @@ public class GraphDataLoader {
         if(graph == null){
             throw new IllegalStateException("Graph is null if you want . Dataset path: " + path);
         }
-        System.out.println("Edges :"+graph.getEdgesCount());
-        System.out.println("Articles :" + graph.getArticleCount());
-        System.out.println("Disjoint sets :"+ graph.countDisjointSets());
     }
 
     public Graph getGraph(){
