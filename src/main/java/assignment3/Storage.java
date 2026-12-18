@@ -130,11 +130,11 @@ public class Storage {
         }
     }
 
-    public static Graph readGraph() {
+    public static Graph readGraph(Path path) {
         Graph graph = null;
-        String filePath = "data/assignment3/graph.ser";
 
-        try (FileInputStream fis = new FileInputStream(filePath);
+
+        try (FileInputStream fis = new FileInputStream(path.toFile());
              ObjectInputStream ois = new ObjectInputStream(fis)) {
 
             graph = (Graph) ois.readObject();
@@ -142,7 +142,7 @@ public class Storage {
             System.out.println("Graph has been successfully deserialized.");
 
         } catch (FileNotFoundException e) {
-            System.err.println("Error: The file " + filePath
+            System.err.println("Error: The file " + path
                     + " does not exist yet.");
 
         } catch (IOException | ClassNotFoundException e) {
