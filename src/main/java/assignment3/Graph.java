@@ -171,6 +171,23 @@ public class Graph implements java.io.Serializable{
         return null;
     }
 
+    public ShortestPathResult findShortestPath(String source, String destination) {
+        Node sorce = findNodeByTitle(source);
+        Node destinaantion = findNodeByTitle(destination);
+
+        if (sorce == null) {
+            throw new IllegalArgumentException(
+                    "Source article not found: " + source);
+        }
+
+        if (destinaantion == null) {
+            throw new IllegalArgumentException(
+                    "Destination article not found: " + destination);
+        }
+
+        return findShortestPath(sorce, destinaantion);
+    }
+
     private static class QueueEntry {
         final Node node;
         final double distance;
