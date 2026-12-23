@@ -110,8 +110,29 @@ public class Graph implements java.io.Serializable{
         HashMap<Node, Double> distances = new HashMap<>();
         HashMap<Node, Node> parents = new HashMap<>();
         PriorityQueue<QueueEntry> pq = new PriorityQueue<>(Comparator.comparingDouble(i-> i.distance));
-        root.best = 0.0;
-        QueueEntry r = new QueueEntry(root , 0.0);
+        distances.put(root, 0.0);
+        QueueEntry r = new QueueEntry(root, 0.0);
+        pq.add(r);
+        QueueEntry p;
+        while ( (p = pq.poll()) != null) {
+            if (p.distance > distances.get(p.node)) {
+                continue;
+            }
+            if (p.node == destination) {
+                break;
+            }
+            for (Edge e : p.node.edges) {
+                Node s = e.src, d = e.dst;
+                double w = distances.get(s) + e.weight;
+                if (w < distances.getOrDefault(d, Double.POSITIVE_INFINITY)) {
+                    parents.put(d, s);
+                    distances.put(d, w);
+                    QueueEntry dqe = new QueueEntry(d, w);
+                    pq.add(dqe);
+                }
+            }
+
+        }
 
 
 
