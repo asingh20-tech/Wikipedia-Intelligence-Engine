@@ -133,11 +133,21 @@ public class Graph implements java.io.Serializable{
             }
 
         }
-
-
-
-
+        ArrayList<Node> path = new ArrayList<>();
+        // Destination is unreachable
+        if (!distances.containsKey(destination)) {
+            return path;
+        }
+        // Reconstruct the shortest path
+        for (Node current = destination;
+             current != null;
+             current = parents.get(current)) {
+            path.add(current);
+        }
+        Collections.reverse(path);
+        return path;
     }
+
 
 
     public ArrayList<Node> getShortestPath(Node root , Node destination){
