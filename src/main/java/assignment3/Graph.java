@@ -1,11 +1,6 @@
 package assignment3;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.PriorityQueue;
-import java.util.Comparator;
-import java.util.Collections;
+import java.util.*;
 
 public class Graph implements java.io.Serializable{
     private static final long serialVersionUID = 1L;
@@ -106,7 +101,7 @@ public class Graph implements java.io.Serializable{
         }
     }
 
-    public ArrayList<Node> findShortestPath(Node root , Node destination){
+    public ShortestPathResult findShortestPath(Node root , Node destination){
         HashMap<Node, Double> distances = new HashMap<>();
         HashMap<Node, Node> parents = new HashMap<>();
         PriorityQueue<QueueEntry> pq = new PriorityQueue<>(Comparator.comparingDouble(i-> i.distance));
@@ -133,24 +128,25 @@ public class Graph implements java.io.Serializable{
             }
 
         }
-        ArrayList<Node> path = new ArrayList<>();
+        ArrayList<String> path = new ArrayList<>();
         // Destination is unreachable
         if (!distances.containsKey(destination)) {
-            return path;
+            return new ShortestPathResult(List.of(), null, false);
         }
+
         // Reconstruct the shortest path
         for (Node current = destination;
              current != null;
              current = parents.get(current)) {
-            path.add(current);
+            path.add(current.page.title);
         }
         Collections.reverse(path);
-        return path;
+        return new ShortestPathResult(path, distances.get(destination), true);
     }
 
 
 
-    public ShortestPathResult getShortestPath(Node root , Node destination){
+    public ArrayList<Node> getShortestPath(Node root , Node destination){
         ArrayList <Node> path = new ArrayList<>();
         buildShortestPathTree(root, destination);
         if (destination.best == Double.MAX_VALUE){
