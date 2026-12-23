@@ -162,6 +162,14 @@ public class Graph implements java.io.Serializable{
     return  path;
     }
 
+    private Node findNodeByTitle(String title){
+        for (int i = 0 ; i < nodes.size() ; i ++){
+            if (nodes.get(i).page.title.equalsIgnoreCase(title)) {
+                return nodes.get(i);
+            }
+        }
+    }
+
     private static class QueueEntry {
         final Node node;
         final double distance;
