@@ -138,7 +138,7 @@ public class Graph implements java.io.Serializable{
         for (Node current = destination;
              current != null;
              current = parents.get(current)) {
-            path.add(current.page.title);
+            path.add(normalizeTitle(current.page.title));
         }
         Collections.reverse(path);
         return new ShortestPathResult(path, distances.get(destination), true);
