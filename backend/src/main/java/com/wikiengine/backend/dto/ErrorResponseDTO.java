@@ -1,4 +1,12 @@
 package com.wikiengine.backend.dto;
 
-public class ErrorResponseDTO {
-}
+import java.time.Instant;
+
+public record ErrorResponseDTO (
+        int status,
+        String error,
+        String message,
+        String path,
+        Instant timestamp
+)
+{}
