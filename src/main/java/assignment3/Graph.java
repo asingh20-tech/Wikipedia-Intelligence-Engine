@@ -161,13 +161,25 @@ public class Graph implements java.io.Serializable{
 
     return  path;
     }
+    private String normalizeTitle(String title) {
+        return title.replaceFirst("\\s+Wikipedia$", "").strip();
+    }
 
     private Node findNodeByTitle(String title) {
+
+        if (title == null) {
+            return null;
+        }
+
+        String normalizedTitle = normalizeTitle(title);
+
         for (Node node : nodes.values()) {
-            if (node.page.title.equalsIgnoreCase(title)) {
+            String storedTitle = normalizeTitle(node.page.title);
+            if (storedTitle.equalsIgnoreCase(normalizedTitle)) {
                 return node;
             }
         }
+
         return null;
     }
 
