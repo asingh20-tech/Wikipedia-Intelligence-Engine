@@ -1,5 +1,7 @@
 package assignment3;
 
+import assignment3.exception.ArticleNotFoundException;
+
 import java.util.*;
 
 public class Graph implements java.io.Serializable{
@@ -188,12 +190,12 @@ public class Graph implements java.io.Serializable{
         Node destinaantion = findNodeByTitle(destination);
 
         if (sorce == null) {
-            throw new IllegalArgumentException(
+            throw new ArticleNotFoundException(
                     "Source article not found: " + source);
         }
 
         if (destinaantion == null) {
-            throw new IllegalArgumentException(
+            throw new ArticleNotFoundException(
                     "Destination article not found: " + destination);
         }
 
