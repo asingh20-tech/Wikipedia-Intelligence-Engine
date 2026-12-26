@@ -32,9 +32,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ArticleNotFoundException.class)
     public ResponseEntity<ErrorResponseDTO> handleArticleNotFound(ArticleNotFoundException ex, HttpServletRequest request) {
 
-        ErrorResponseDTO responseDTO = new ErrorResponseDTO(HttpStatus.BAD_REQUEST.value(), "Article Not Found", ex.getMessage(), request.getRequestURI(), Instant.now());
+        ErrorResponseDTO responseDTO = new ErrorResponseDTO(HttpStatus.NOT_FOUND.value(), "Article Not Found", ex.getMessage(), request.getRequestURI(), Instant.now());
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(responseDTO);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(responseDTO);
     }
 
     @ExceptionHandler(MissingServletRequestParameterException.class)
